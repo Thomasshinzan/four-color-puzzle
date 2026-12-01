@@ -178,6 +178,90 @@ canvas {
   line-height: 1.5;
 }
 
+.clear-stars {
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  color: #f59e0b;
+  min-height: 2.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.clear-stars .star-empty {
+  color: #cbd5e1;
+}
+
+.clear-card p.clear-record {
+  color: var(--success);
+  font-weight: 700;
+  margin-top: -0.75rem;
+  margin-bottom: 1rem;
+}
+
+.clear-card p.clear-record:empty {
+  display: none;
+}
+
+/* ステージ選択 */
+.stage-select-card {
+  max-width: 520px;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.5rem;
+  max-height: 46vh;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding: 0.15rem;
+}
+
+.stage-cell {
+  border: 2px solid var(--border-color);
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-family: inherit;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.stage-cell:hover {
+  border-color: var(--primary);
+  background-color: #eff6ff;
+}
+
+.stage-cell.current {
+  border-color: var(--accent);
+  background-color: #f5f3ff;
+}
+
+.stage-cell-num {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.stage-cell-stars {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #f59e0b;
+  min-height: 1rem;
+}
+
+.stage-cell-stars .star-empty {
+  color: #cbd5e1;
+}
+
+.stage-cell-best {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 /* 操作パネル */
 .controls-panel {
   background-color: var(--surface-color);

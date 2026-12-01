@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>四色問題パズル - Four Color Puzzle</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
 
@@ -15,6 +15,7 @@
         STAGE <strong id="stage-number">1</strong> (<span id="stage-regions">1</span>分割)
       </div>
       <button id="btn-reroll" class="btn btn-primary" title="同じ分割数でランダムに作り直す">盤面を再生成</button>
+      <button id="btn-stage-select" class="btn btn-secondary" title="クリア済みステージに移動する">ステージ選択</button>
     </div>
   </header>
 
@@ -37,8 +38,17 @@
         <div class="clear-card">
           <div class="clear-stage-label" id="clear-stage-label">STAGE 1 CLEAR!</div>
           <h2>クリア！</h2>
+          <div id="clear-stars" class="clear-stars"></div>
           <p id="clear-stats">すべての領域を4色で塗り分けました！</p>
+          <p id="clear-record" class="clear-record"></p>
           <button id="btn-next-stage" class="btn btn-primary">次のステージへ</button>
+        </div>
+      </div>
+      <div id="stage-select-overlay" class="clear-overlay hidden">
+        <div class="clear-card stage-select-card">
+          <h2>ステージ選択</h2>
+          <div id="stage-grid" class="stage-grid"></div>
+          <button id="btn-stage-close" class="btn btn-secondary">閉じる</button>
         </div>
       </div>
     </div>
@@ -68,9 +78,9 @@
     </div>
   </main>
 
-  <script src="config.js"></script>
-  <script src="board.js"></script>
-  <script src="solver.js"></script>
-  <script src="main.js"></script>
+  <script src="config.js?v=1"></script>
+  <script src="board.js?v=1"></script>
+  <script src="solver.js?v=1"></script>
+  <script src="main.js?v=1"></script>
 </body>
 </html>

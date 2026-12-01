@@ -7,6 +7,8 @@ class FourColorGame {
 
     // 進行状況の読み込み
     this.currentStage = this._loadProgress();
+    // ステージごとのベスト記録と解放済みステージ
+    this.records = this._loadRecords();
 
     // ゲーム状態
     this.regions = [];
@@ -47,6 +49,80 @@ class FourColorGame {
     }
   }
 
+  _loadRecords() {
+    const fallback = { unlocked: CONFIG.INITIAL_STAGE, best: {} };
+    try {
+      const raw = localStorage.getItem(CONFIG.RECORDS_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        return {
+          unlocked: Math.max(CONFIG.INITIAL_STAGE, Number(data.unlocked) || 1),
+          best: data.best && typeof data.best === "object" ? data.best : {}
+        };
+      }
+    } catch (_) {
+      // localStorage無効時は初期値を使用
+    }
+    return fallback;
+  }
+
+  _saveRecords() {
+    try {
+      localStorage.setItem(CONFIG.RECORDS_KEY, JSON.stringify(this.records));
+    } catch (_) {
+      // 保存失敗時は無視
+    }
+  }
+
+  // 手数から★評価（1〜3）を算出する。最少手数は領域数（全領域を1回ずつ塗る）なので、
+  // 領域数の1.25倍以内で★3、1.75倍以内で★2、それを超えたら★1とする
+  _calcStars(moves, regionCount) {
+    if (moves <= Math.ceil(regionCount * 1.25)) return 3;
+    if (moves <= Math.ceil(regionCount * 1.75)) return 2;
+    return 1;
+  }
+
+  _starsText(stars) {
+    return "★".repeat(stars) + "☆".repeat(3 - stars);
+  }
+
+  openStageSelect() {
+    const grid = document.getElementById("stage-grid");
+    grid.innerHTML = "";
+    for (let s = 1; s <= this.records.unlocked; s++) {
+      const rec = this.records.best[s];
+      const cell = document.createElement("button");
+      cell.className = "stage-cell" + (s === this.currentStage ? " current" : "");
+      cell.dataset.stage = s;
+
+      const num = document.createElement("span");
+      num.className = "stage-cell-num";
+      num.textContent = `STAGE ${s}`;
+      cell.appendChild(num);
+
+      const stars = document.createElement("span");
+      stars.className = "stage-cell-stars";
+      stars.textContent = rec ? this._starsText(rec.stars) : "";
+      cell.appendChild(stars);
+
+      const best = document.createElement("span");
+      best.className = "stage-cell-best";
+      best.textContent = rec ? `ベスト ${rec.moves}手` : "未クリア";
+      cell.appendChild(best);
+
+      cell.addEventListener("click", () => {
+        this.closeStageSelect();
+        this.startStage(s);
+      });
+      grid.appendChild(cell);
+    }
+    document.getElementById("stage-select-overlay").classList.remove("hidden");
+  }
+
+  closeStageSelect() {
+    document.getElementById("stage-select-overlay").classList.add("hidden");
+  }
+
   _setupCanvasResolution() {
     const dpr = window.devicePixelRatio || 1;
     this.canvas.width = CONFIG.LOGICAL_WIDTH * dpr;
@@ -57,6 +133,10 @@ class FourColorGame {
   startStage(stageNum) {
     this.currentStage = Math.max(1, Math.floor(stageNum));
     this._saveProgress();
+    if (this.currentStage > this.records.unlocked) {
+      this.records.unlocked = this.currentStage;
+      this._saveRecords();
+    }
 
     // ステージ数 ＝ 分割領域数
     const board = BoardGenerator.generate(
@@ -89,6 +169,12 @@ class FourColorGame {
     });
     document.getElementById("btn-next-stage").addEventListener("click", () => {
       this.startStage(this.currentStage + 1);
+    });
+    document.getElementById("btn-stage-select").addEventListener("click", () => {
+      this.openStageSelect();
+    });
+    document.getElementById("btn-stage-close").addEventListener("click", () => {
+      this.closeStageSelect();
     });
 
     // 盤面操作
@@ -287,10 +373,22 @@ class FourColorGame {
     if (allPainted && conflicts.length === 0) {
       this.isCleared = true;
 
+      // ★評価とベスト記録の更新
+      const stars = this._calcStars(this.moveCount, this.regions.length);
+      const prevBest = this.records.best[this.currentStage];
+      const isNewRecord = !prevBest || this.moveCount < prevBest.moves;
+      if (isNewRecord) {
+        this.records.best[this.currentStage] = { moves: this.moveCount, stars };
+        this._saveRecords();
+      }
       document.getElementById("clear-stage-label").textContent =
         `STAGE ${this.currentStage} CLEAR!`;
+      document.getElementById("clear-stars").textContent = this._starsText(stars);
       document.getElementById("clear-stats").textContent =
         `${this.regions.length}分割の盤面を ${this.moveCount}手で塗り分けました！`;
+      document.getElementById("clear-record").textContent = isNewRecord
+        ? (prevBest ? `新記録！（前回ベスト ${prevBest.moves}手）` : "ベスト記録を登録しました！")
+        : `ベスト記録: ${prevBest.moves}手`;
 
       setTimeout(() => {
         if (this.isCleared) {

@@ -7,6 +7,8 @@ const CONFIG = {
   // ステージ設定
   INITIAL_STAGE: 1,
   STORAGE_KEY: "four_color_puzzle_progress_v1",
+  // ステージごとのベスト記録（最少手数と★評価）と解放済みステージの保存キー
+  RECORDS_KEY: "four_color_puzzle_records_v1",
   // カラーパレット定義（0は未着色）
   COLORS: {
     0: { fill: "#ffffff", name: "未着色" },
