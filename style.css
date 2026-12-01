@@ -201,17 +201,29 @@ canvas {
   display: none;
 }
 
-/* ステージ選択 */
+/* ステージ選択（画面全体に固定表示するモーダル。盤面ラッパー内だと
+   overflow:hidden で上下が見切れてスクロールしきれないため） */
+.clear-overlay.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
 .stage-select-card {
   max-width: 520px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 0.5rem;
-  max-height: 46vh;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin-bottom: 1rem;
   padding: 0.15rem;
 }
