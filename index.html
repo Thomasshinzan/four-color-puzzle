@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>四色問題パズル - Four Color Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>四色問題パズル</h1>
+    <div class="header-controls">
+      <div class="stage-badge">
+        STAGE <strong id="stage-number">1</strong> (<span id="stage-regions">1</span>分割)
+      </div>
+      <button id="btn-reroll" class="btn btn-primary" title="同じ分割数でランダムに作り直す">盤面を再生成</button>
+    </div>
+  </header>
+
+  <main class="game-container">
+    <div class="status-bar">
+      <div class="status-item">
+        塗り済み: <strong id="painted-count">0</strong> / <span id="total-count">0</span>
+      </div>
+      <div class="status-item">
+        隣接重複: <strong id="conflict-count" class="conflict-ok">0</strong>
+      </div>
+      <div class="status-item">
+        手数: <strong id="move-count">0</strong>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper" id="canvas-wrapper">
+      <canvas id="puzzle-canvas"></canvas>
+      <div id="clear-overlay" class="clear-overlay hidden">
+        <div class="clear-card">
+          <div class="clear-stage-label" id="clear-stage-label">STAGE 1 CLEAR!</div>
+          <h2>クリア！</h2>
+          <p id="clear-stats">すべての領域を4色で塗り分けました！</p>
+          <button id="btn-next-stage" class="btn btn-primary">次のステージへ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <div class="palette-group" role="group" aria-label="カラーパレット">
+        <button class="color-btn active" data-color="1" style="--btn-color: #ef4444;" title="赤 (キー: 1)">1</button>
+        <button class="color-btn" data-color="2" style="--btn-color: #3b82f6;" title="青 (キー: 2)">2</button>
+        <button class="color-btn" data-color="3" style="--btn-color: #10b981;" title="緑 (キー: 3)">3</button>
+        <button class="color-btn" data-color="4" style="--btn-color: #f59e0b;" title="黄 (キー: 4)">4</button>
+        <button class="color-btn eraser-btn" data-color="0" title="消去 (キー: 0 / 右クリック)">消</button>
+      </div>
+
+      <div class="mode-toggle">
+        <label>
+          <input type="checkbox" id="cycle-mode-checkbox">
+          クリックごとに色を順番に切替
+        </label>
+      </div>
+
+      <div class="action-group">
+        <button id="btn-undo" class="btn btn-secondary" title="1手戻す (Ctrl+Z)">戻す</button>
+        <button id="btn-clear" class="btn btn-secondary">リセット</button>
+        <button id="btn-hint" class="btn btn-accent">💡 ヒント</button>
+        <button id="btn-solve" class="btn btn-secondary">✨ 自動解答</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="board.js"></script>
+  <script src="solver.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
